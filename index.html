@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Used-Market Battery Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EV Used-Market Battery Checker</h1>
+            <p>Test any electric scooter's true health using a simple 5 km test ride.</p>
+        </header>
+
+        <div class="grid">
+            <!-- Step 1: User Input Form -->
+            <section class="card input-section">
+                <h2>Step 1: Select Vehicle & Enter Ride Data</h2>
+                
+                <div class="input-group">
+                    <label for="scooter-model">Select Scooter Model</label>
+                    <select id="scooter-model">
+                        <option value="bajaj-chetak-premium">Bajaj Chetak Premium (4.2 kW Motor / 3.2 kWh Battery)</option>
+                        <option value="ola-s1-pro">Ola S1 Pro (4 kW Motor / 4.0 kWh Battery)</option>
+                        <option value="tvs-iqube">TVS iQube S (4.4 kW Motor / 3.04 kWh Battery)</option>
+                        <option value="generic-low">Budget / Commuter EV (2.5 kW Motor / 2.0 kWh Battery)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="distance-driven">Actual Distance Driven (km)</label>
+                    <input type="number" id="distance-driven" value="5" min="1" step="0.1">
+                    <small>We recommend driving exactly 5 km at roughly 40 km/h.</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="pct-dropped">Actual Battery % Dropped (On Screen)</label>
+                    <input type="number" id="pct-dropped" value="6" min="1" max="100">
+                    <small>Example: If battery went from 90% to 84%, enter 6.</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="range-lost">Dashboard "Indicated Range" Lost (km)</label>
+                    <input type="number" id="range-lost" value="8" min="0" step="1">
+                    <small>Example: If range reading dropped from 100 km to 92 km, enter 8.</small>
+                </div>
+            </section>
+
+            <!-- Step 2: Battery Health Scorecard -->
+            <section class="card output-section">
+                <h2>Step 2: Diagnostics</h2>
+                
+                <div class="score-container">
+                    <div class="gauge">
+                        <svg viewBox="0 0 160 160">
+                            <circle class="track" cx="80" cy="80" r="70"></circle>
+                            <circle id="gauge-progress" class="progress" cx="80" cy="80" r="70"></circle>
+                        </svg>
+                        <div id="soh-display" class="score-value">--%</div>
+                    </div>
+                </div>
+
+                <div class="analysis-container">
+                    <h3>Live Analysis</h3>
+                    <p id="analysis-text">Please enter valid test ride data numbers to initialize.</p>
+                </div>
+
+                <div class="spec-sheet">
+                    <p>Motor: <span id="spec-motor">--</span></p>
+                    <p>Pack Size: <span id="spec-battery">--</span></p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
